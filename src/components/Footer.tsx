@@ -16,7 +16,7 @@ export default function Footer() {
 
                 <div className="text-center md:text-left">
                     <h3 className="text-xl font-bold text-white font-[family-name:var(--font-outfit)]">Matheesha Nadiranga</h3>
-                    <p className="text-sm text-gray-500 mt-2">
+                    <p className="text-sm text-gray-400 mt-2">
                         Engineering the Future with AI & Code.
                     </p>
                 </div>
@@ -28,7 +28,7 @@ export default function Footer() {
                     <FooterLink href={`mailto:${email}`} icon={Mail} label="Email" isExternal />
                 </div>
 
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-gray-400">
                     &copy; {currentYear} All rights reserved.
                 </div>
 

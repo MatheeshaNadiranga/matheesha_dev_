@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 
 import { useState } from "react";
+import { contact } from "@/data/social_links";
+
+const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
 export default function Connect() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -29,12 +32,16 @@ export default function Connect() {
     setIsSubmitting(true);
 
     try {
-      const formData = new FormData(event.currentTarget);
-
-      formData.append(
-        "access_key",
-        "YOUR_ACCESS_KEY_HERE"
-      );
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      if (!accessKey) {
+        const subject = `Portfolio inquiry: ${formData.get("project")}`;
+        const sender = `${formData.get("name")} <${formData.get("email")}>`;
+        const body = `${formData.get("message")}\n\n${sender}`;
+        window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return;
+      }
+      formData.append("access_key", accessKey);
 
       formData.append(
         "subject",
@@ -65,7 +72,7 @@ export default function Connect() {
 
       if (result.success) {
         setIsSuccess(true);
-        event.currentTarget.reset();
+        form.reset();
       } else {
         alert(
           "Message could not be sent. Please try again."
@@ -160,13 +167,13 @@ export default function Connect() {
         >
           <p
             className="
-              text-[9px]
-              sm:text-[10px]
+              text-[11px]
+              sm:text-[12px]
               font-mono
               text-cyan-400
               uppercase
-              tracking-[0.35em]
-              sm:tracking-[0.45em]
+              tracking-[0.12em]
+              sm:tracking-[0.12em]
               mb-4
             "
           >
@@ -282,11 +289,11 @@ export default function Connect() {
 
               <span
                 className="
-                  text-[9px]
-                  sm:text-[10px]
+                  text-[11px]
+                  sm:text-[12px]
                   font-bold
-                  tracking-[0.3em]
-                  sm:tracking-[0.4em]
+                  tracking-[0.12em]
+                  sm:tracking-[0.12em]
                   uppercase
                   text-cyan-400
                   mb-4
@@ -311,7 +318,7 @@ export default function Connect() {
               >
                 Based in{" "}
 
-                <span className="text-white/30 italic">
+                <span className="text-white/60 italic">
                   Sri Lanka
                 </span>
               </h3>
@@ -325,7 +332,7 @@ export default function Connect() {
                   text-sm
                   sm:text-base
                   leading-relaxed
-                  text-white/45
+                  text-white/70
                 "
               >
                 Available for software engineering,
@@ -372,11 +379,11 @@ export default function Connect() {
                   <div className="min-w-0">
                     <p
                       className="
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         uppercase
-                        tracking-[0.2em]
-                        text-stone-500
+                        tracking-[0.12em]
+                        text-stone-400
                         mb-1
                       "
                     >
@@ -429,11 +436,11 @@ export default function Connect() {
                   <div className="min-w-0">
                     <p
                       className="
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         uppercase
-                        tracking-[0.2em]
-                        text-stone-500
+                        tracking-[0.12em]
+                        text-stone-400
                         mb-1
                       "
                     >
@@ -485,11 +492,11 @@ export default function Connect() {
                   <div className="min-w-0 flex-1">
                     <p
                       className="
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         uppercase
-                        tracking-[0.2em]
-                        text-stone-500
+                        tracking-[0.12em]
+                        text-stone-400
                         mb-1
                       "
                     >
@@ -521,12 +528,12 @@ export default function Connect() {
 
                 <p
                   className="
-                    text-[8px]
-                    sm:text-[9px]
+                    text-[11px]
+                    sm:text-[12px]
                     font-mono
                     uppercase
-                    tracking-[0.25em]
-                    text-stone-500
+                    tracking-[0.12em]
+                    text-stone-400
                     mb-3
                   "
                 >
@@ -552,12 +559,12 @@ export default function Connect() {
                         bg-white/[0.035]
                         border
                         border-white/[0.08]
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         font-mono
                         uppercase
                         tracking-wider
-                        text-white/40
+                        text-white/70
                         hover:text-cyan-400/80
                         hover:border-cyan-500/30
                         transition-all
@@ -722,10 +729,10 @@ export default function Connect() {
                   absolute
                   bottom-3
                   left-4
-                  text-[8px]
-                  sm:text-[9px]
+                  text-[11px]
+                  sm:text-[12px]
                   font-mono
-                  text-stone-600
+                  text-stone-400
                   uppercase
                   tracking-wider
                 "
@@ -869,12 +876,12 @@ export default function Connect() {
                     }
                     className="
                       mt-6
-                      text-[9px]
+                      text-[11px]
                       sm:text-xs
-                      text-stone-500
+                      text-stone-400
                       underline
                       uppercase
-                      tracking-[0.2em]
+                      tracking-[0.12em]
                       hover:text-white
                       transition-colors
                     "
@@ -940,6 +947,7 @@ export default function Connect() {
             ================================================= */}
 
             <form
+              data-contact-form
               onSubmit={handleSubmit}
               className="space-y-4 sm:space-y-5"
             >
@@ -952,11 +960,11 @@ export default function Connect() {
                   htmlFor="name"
                   className="
                     block
-                    text-[9px]
-                    sm:text-[10px]
+                    text-[11px]
+                    sm:text-[12px]
                     uppercase
-                    tracking-[0.2em]
-                    text-stone-500
+                    tracking-[0.12em]
+                    text-stone-400
                     ml-2
                   "
                 >
@@ -1002,11 +1010,11 @@ export default function Connect() {
                   htmlFor="email"
                   className="
                     block
-                    text-[9px]
-                    sm:text-[10px]
+                    text-[11px]
+                    sm:text-[12px]
                     uppercase
-                    tracking-[0.2em]
-                    text-stone-500
+                    tracking-[0.12em]
+                    text-stone-400
                     ml-2
                   "
                 >
@@ -1052,11 +1060,11 @@ export default function Connect() {
                   htmlFor="project"
                   className="
                     block
-                    text-[9px]
-                    sm:text-[10px]
+                    text-[11px]
+                    sm:text-[12px]
                     uppercase
-                    tracking-[0.2em]
-                    text-stone-500
+                    tracking-[0.12em]
+                    text-stone-400
                     ml-2
                   "
                 >
@@ -1155,11 +1163,11 @@ export default function Connect() {
                   htmlFor="message"
                   className="
                     block
-                    text-[9px]
-                    sm:text-[10px]
+                    text-[11px]
+                    sm:text-[12px]
                     uppercase
-                    tracking-[0.2em]
-                    text-stone-500
+                    tracking-[0.12em]
+                    text-stone-400
                     ml-2
                   "
                 >
@@ -1212,7 +1220,7 @@ export default function Connect() {
                   text-black
                   font-black
                   uppercase
-                  text-[9px]
+                  text-[11px]
                   sm:text-xs
                   tracking-[0.18em]
                   sm:tracking-widest
@@ -1240,7 +1248,7 @@ export default function Connect() {
                 >
                   {isSubmitting
                     ? "Processing..."
-                    : "Initialize Transmission"}
+                    : accessKey ? "Send message" : "Open in email app"}
 
                   <ArrowRight
                     size={15}
@@ -1260,9 +1268,9 @@ export default function Connect() {
               <p
                 className="
                   text-center
-                  text-[8px]
-                  sm:text-[9px]
-                  text-white/20
+                  text-[11px]
+                  sm:text-[12px]
+                  text-white/60
                   leading-relaxed
                   pt-1
                 "

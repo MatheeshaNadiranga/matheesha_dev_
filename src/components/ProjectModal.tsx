@@ -2,7 +2,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink, Github, Code } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import DepthLight from "./DepthLight";
 import { createPortal } from "react-dom";
 
 type Project = {
@@ -13,6 +14,30 @@ type Project = {
     image: string;
     link: string;
 };
+
+// A circuit-themed placeholder doubles as a fallback for unavailable remote photos.
+export function ProjectImage({ project }: { project: Project }) {
+    const [loaded, setLoaded] = useState(false);
+    return (
+        <>
+            <DepthLight />
+            {!loaded && (
+                <svg className="scope-trace" viewBox="0 0 400 200" aria-hidden="true">
+                    <path d="M0 100 Q25 0 50 100 T100 100 T150 100 T200 100 T250 100 T300 100 T350 100 T400 100" />
+                    <path d="M0 135 V65 H50 V135 H100 V65 H150 V135 H200 V65 H250 V135 H300 V65 H350 V135 H400" />
+                </svg>
+            )}
+            <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                onLoad={event => setLoaded(event.currentTarget.naturalWidth > 1)}
+                className="relative w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                style={{ opacity: loaded ? 1 : 0 }}
+            />
+        </>
+    );
+}
 
 type ProjectModalProps = {
     project: Project | null;
@@ -70,9 +95,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                     {/* Modal Content */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                        style={{ transformPerspective: 1300 }}
+                        initial={{ opacity: 0, scale: 0.9, y: 20, rotateX: -16, rotateY: 9 }}
+                        animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0, rotateY: 0 }}
+                        exit={{ opacity: 0, scale: 0.92, y: 20, rotateX: 12 }}
                         transition={{ type: "spring", damping: 25, stiffness: 300 }}
                         className="relative z-[10000] w-full max-w-5xl max-h-[90dvh] overflow-y-auto bg-stone-950/90 border border-white/10 rounded-3xl shadow-2xl flex flex-col md:flex-row overflow-hidden scrollbar-hide"
                     >
@@ -88,16 +114,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         </button>
 
                         {/* Left: Image Section */}
-                        <div className="w-full md:w-[45%] h-64 md:h-auto relative bg-gray-900 overflow-hidden group">
-                            <img
-                                src={project.image}
-                                alt={project.title}
-                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
+                        <div data-depth="detail" className="w-full md:w-[45%] h-64 md:h-auto relative bg-gray-900 overflow-hidden group">
+                            <ProjectImage project={project} />
                             <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
                             <div className="absolute bottom-4 left-4 flex flex-wrap gap-2">
                                 {project.tech.slice(0, 3).map((t) => (
-                                    <span key={t} className="px-2 py-1 bg-black/60 backdrop-blur-md border border-white/10 rounded text-[10px] text-cyan-300 font-mono uppercase tracking-wider">
+                                    <span key={t} className="px-2 py-1 bg-black/60 backdrop-blur-md border border-white/10 rounded text-[11px] text-cyan-300 font-mono uppercase tracking-wider">
                                         {t}
                                     </span>
                                 ))}
@@ -110,7 +132,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                             <div className="flex justify-between items-start mb-6">
                                 <div>
-                                    <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-cyan-400 mb-2 block">
+                                    <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-cyan-400 mb-2 block">
                                         {project.category}
                                     </span>
                                     <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight">
@@ -132,7 +154,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             </p>
 
                             <div className="mb-8 p-4 bg-white/5 rounded-xl border border-white/5">
-                                <h3 className="text-xs font-semibold text-white/50 mb-3 flex items-center gap-2 uppercase tracking-widest">
+                                <h3 className="text-xs font-semibold text-white/70 mb-3 flex items-center gap-2 uppercase tracking-widest">
                                     <Code size={14} /> Technology Stack
                                 </h3>
                                 <div className="flex flex-wrap gap-2">
@@ -147,13 +169,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             <div className="mt-auto flex gap-4">
                                 <Link
                                     to={project.link}
-                                    className="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20 active:scale-95"
+                                    className="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-4 sm:px-6 whitespace-nowrap rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-cyan-500/20 active:scale-95"
                                 >
                                     Live Demo <ExternalLink size={18} />
                                 </Link>
                                 <Link
                                     to={project.link}
-                                    className="flex-1 bg-white/5 border border-white/10 text-white font-bold py-3 px-6 rounded-xl flex items-center justify-center gap-2 hover:bg-white/10 transition-all active:scale-95"
+                                    className="flex-1 bg-white/5 border border-white/10 text-white font-bold py-3 px-4 sm:px-6 whitespace-nowrap rounded-xl flex items-center justify-center gap-2 hover:bg-white/10 transition-all active:scale-95"
                                 >
                                     GitHub <Github size={18} />
                                 </Link>

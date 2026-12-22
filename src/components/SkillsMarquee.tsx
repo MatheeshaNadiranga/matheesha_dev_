@@ -387,7 +387,7 @@ function MarqueeRow({
                     {loop.map((skill, index) => (
                         <div
                             key={`${label}-${index}`}
-                            className="mr-2 sm:mr-3 md:mr-4"
+                            className="skill-ribbon-item mr-2 sm:mr-3 md:mr-4"
                         >
                             <SkillPill {...skill} />
                         </div>

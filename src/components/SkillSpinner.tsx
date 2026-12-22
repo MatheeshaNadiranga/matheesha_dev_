@@ -678,6 +678,7 @@ function SkillTrack({
             : [-35, 105]
     );
 
+    const tilt = useTransform(scrollProgress, [0, .5, 1], [10, 0, -10]);
     const CategoryIcon = group.Icon;
 
     return (
@@ -702,7 +703,8 @@ function SkillTrack({
             >
                 <div className="flex min-w-0 items-center gap-3">
 
-                    <div
+                    <motion.div
+                        style={{ rotateX: tilt, transformPerspective: 350 }}
                         className="
                             flex
                             h-9
@@ -722,7 +724,7 @@ function SkillTrack({
                             className="text-cyan-400"
                             aria-hidden="true"
                         />
-                    </div>
+                    </motion.div>
 
                     <div className="min-w-0">
 

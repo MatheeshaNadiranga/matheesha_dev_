@@ -1,6 +1,7 @@
 
 "use client";
 
+import DepthLight from "./DepthLight";
 import { motion } from "framer-motion";
 
 import {
@@ -245,14 +246,14 @@ export default function ContactMe() {
                             mb-4
 
                             font-mono
-                            text-[9px]
+                            text-[11px]
                             uppercase
-                            tracking-[0.3em]
+                            tracking-[0.12em]
 
                             text-cyan-400
 
-                            sm:text-[10px]
-                            sm:tracking-[0.4em]
+                            sm:text-[12px]
+                            sm:tracking-[0.12em]
                         "
                     >
                         Communication Channel
@@ -333,7 +334,7 @@ export default function ContactMe() {
                             text-xs
                             leading-relaxed
 
-                            text-white/40
+                            text-white/70
 
                             sm:text-sm
                             md:text-base
@@ -554,13 +555,13 @@ export default function ContactMe() {
                                     mb-3
 
                                     font-mono
-                                    text-[8px]
+                                    text-[11px]
                                     uppercase
-                                    tracking-[0.25em]
+                                    tracking-[0.12em]
 
-                                    text-stone-500
+                                    text-stone-400
 
-                                    sm:text-[9px]
+                                    sm:text-[12px]
                                 "
                             >
                                 Engineering Focus
@@ -615,11 +616,11 @@ export default function ContactMe() {
 
                                             <p
                                                 className="
-                                                    text-[8px]
+                                                    text-[11px]
                                                     font-bold
                                                     text-white/65
 
-                                                    sm:text-[9px]
+                                                    sm:text-[12px]
                                                 "
                                             >
                                                 {item.title}
@@ -628,10 +629,10 @@ export default function ContactMe() {
                                             <p
                                                 className="
                                                     mt-1
-                                                    text-[7px]
-                                                    text-white/30
+                                                    text-[11px]
+                                                    text-white/60
 
-                                                    sm:text-[8px]
+                                                    sm:text-[12px]
                                                 "
                                             >
                                                 {item.subtitle}
@@ -662,12 +663,12 @@ export default function ContactMe() {
                                 <p
                                     className="
                                         font-mono
-                                        text-[8px]
+                                        text-[11px]
                                         uppercase
                                         tracking-[0.12em]
                                         text-cyan-300/60
 
-                                        sm:text-[9px]
+                                        sm:text-[12px]
                                         sm:tracking-[0.17em]
                                     "
                                 >
@@ -772,12 +773,12 @@ export default function ContactMe() {
                             <p
                                 className="
                                     font-mono
-                                    text-[8px]
+                                    text-[11px]
                                     uppercase
-                                    tracking-[0.2em]
-                                    text-white/25
+                                    tracking-[0.12em]
+                                    text-white/60
 
-                                    sm:text-[9px]
+                                    sm:text-[12px]
                                 "
                             >
                                 Find Me Online
@@ -810,6 +811,7 @@ export default function ContactMe() {
                                     return (
                                         <motion.a
                                             key={social.name}
+                                            data-depth="social"
                                             href={social.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -871,6 +873,7 @@ export default function ContactMe() {
                                             `}
                                         >
 
+                                            <DepthLight strength={7} />
                                             {/* ICON CONTAINER */}
 
                                             <div
@@ -911,12 +914,12 @@ export default function ContactMe() {
                                                     break-words
 
                                                     text-center
-                                                    text-[8px]
+                                                    text-[11px]
                                                     font-bold
                                                     uppercase
                                                     tracking-[0.12em]
 
-                                                    text-gray-500
+                                                    text-gray-400
 
                                                     transition-colors
                                                     duration-300
@@ -924,7 +927,7 @@ export default function ContactMe() {
                                                     group-hover:text-white
 
                                                     sm:mt-4
-                                                    sm:text-[9px]
+                                                    sm:text-[12px]
                                                     sm:tracking-widest
                                                 "
                                             >
@@ -940,7 +943,7 @@ export default function ContactMe() {
                                                     right-3
                                                     top-3
 
-                                                    text-gray-700
+                                                    text-gray-400
 
                                                     transition-colors
                                                     duration-300
@@ -971,7 +974,7 @@ export default function ContactMe() {
                                     text-center
                                 "
                             >
-                                <p className="text-sm text-white/30">
+                                <p className="text-sm text-white/60">
                                     Social profiles coming soon.
                                 </p>
                             </div>
@@ -1004,11 +1007,11 @@ export default function ContactMe() {
 
                             <p
                                 className="
-                                    text-[9px]
+                                    text-[11px]
                                     leading-relaxed
-                                    text-white/30
+                                    text-white/60
 
-                                    sm:text-[10px]
+                                    sm:text-[12px]
                                 "
                             >
                                 Open to engineering discussions,
@@ -1043,15 +1046,15 @@ export default function ContactMe() {
 
                         text-center
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         uppercase
                         leading-relaxed
                         tracking-[0.12em]
 
-                        text-gray-500
+                        text-gray-400
 
                         sm:mt-10
-                        sm:text-[9px]
+                        sm:text-[12px]
                         sm:tracking-widest
                     "
                 >
@@ -1062,7 +1065,7 @@ export default function ContactMe() {
                     <p
                         className="
                             mt-2
-                            text-white/25
+                            text-white/60
                         "
                     >
                         Electronics
@@ -1081,7 +1084,7 @@ export default function ContactMe() {
                     <p
                         className="
                             mt-2
-                            text-white/20
+                            text-white/60
                         "
                     >
                         © {new Date().getFullYear()}

@@ -11,7 +11,8 @@ import {
     Code2,
 } from "lucide-react";
 
-import profilePic from "../assets/profile.png";
+import DepthLight from "./DepthLight";
+import profilePic from "../assets/matheesha.jpg";
 
 const SPECIALIZATIONS = [
     {
@@ -43,15 +44,19 @@ const SPECIALIZATIONS = [
 export default function MyPhoto() {
     return (
         <motion.div
+            data-depth="portrait"
+            style={{ transformPerspective: 1250 }}
             initial={{
                 opacity: 0,
                 y: 20,
                 scale: 0.98,
+                rotateX: 14,
             }}
             whileInView={{
                 opacity: 1,
                 y: 0,
                 scale: 1,
+                rotateX: 0,
             }}
             viewport={{
                 once: true,
@@ -74,7 +79,7 @@ export default function MyPhoto() {
                 border
                 border-white/[0.09]
 
-                bg-[#080b10]
+                bg-white/[0.025]
 
                 p-3
 
@@ -96,6 +101,7 @@ export default function MyPhoto() {
             "
         >
 
+            <DepthLight strength={3} />
             {/* ================================================
                 SUBTLE BACKGROUND EFFECTS
             ================================================ */}
@@ -174,13 +180,10 @@ export default function MyPhoto() {
                         object-cover
                         object-center
 
-                        grayscale-[0.3]
-
                         transition-all
                         duration-700
 
                         group-hover:scale-[1.04]
-                        group-hover:grayscale-0
                     "
                 />
 
@@ -193,9 +196,9 @@ export default function MyPhoto() {
                         inset-0
 
                         bg-gradient-to-t
-                        from-black/70
+                        from-black/25
                         via-transparent
-                        to-black/10
+                        to-transparent
                     "
                 />
 
@@ -237,7 +240,7 @@ export default function MyPhoto() {
                     <span
                         className="
                             font-mono
-                            text-[9px]
+                            text-[11px]
                             font-bold
                             uppercase
                             tracking-widest
@@ -258,11 +261,11 @@ export default function MyPhoto() {
                         left-4
 
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         uppercase
-                        tracking-[0.22em]
+                        tracking-[0.12em]
 
-                        text-white/45
+                        text-white/70
                     "
                 >
                     ENGINEERING PROFILE
@@ -308,9 +311,9 @@ export default function MyPhoto() {
                             mb-2
 
                             font-mono
-                            text-[9px]
+                            text-[11px]
                             uppercase
-                            tracking-[0.3em]
+                            tracking-[0.12em]
 
                             text-cyan-400/80
                         "
@@ -346,7 +349,7 @@ export default function MyPhoto() {
                             font-light
                             leading-relaxed
 
-                            text-white/45
+                            text-white/70
 
                             sm:text-sm
 
@@ -421,11 +424,11 @@ export default function MyPhoto() {
 
                                 <span
                                     className="
-                                        text-[9px]
+                                        text-[11px]
                                         font-bold
                                         text-white/80
 
-                                        sm:text-[10px]
+                                        sm:text-[12px]
                                     "
                                 >
                                     {item.title}
@@ -436,8 +439,8 @@ export default function MyPhoto() {
                                         mt-1
                                         hidden
 
-                                        text-[8px]
-                                        text-white/30
+                                        text-[11px]
+                                        text-white/60
 
                                         sm:block
                                     "
@@ -470,10 +473,10 @@ export default function MyPhoto() {
 
                         pt-4
 
-                        text-[10px]
+                        text-[11px]
                         font-medium
 
-                        text-white/40
+                        text-white/70
 
                         sm:mt-6
                         sm:pt-5

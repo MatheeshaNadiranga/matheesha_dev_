@@ -1,3 +1,5 @@
+import ProjectStage from "@/components/ProjectStage";
+import DepthLight from "@/components/DepthLight";
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -179,11 +181,11 @@ export default function DetailedProjects() {
           >
             <p
               className="
-                text-[9px]
-                sm:text-[10px]
+                text-[11px]
+                sm:text-[12px]
                 font-mono
-                tracking-[0.3em]
-                sm:tracking-[0.4em]
+                tracking-[0.12em]
+                sm:tracking-[0.12em]
                 text-purple-400
                 uppercase
                 mb-3
@@ -225,7 +227,7 @@ export default function DetailedProjects() {
                 max-w-2xl
                 text-sm
                 sm:text-base
-                text-white/35
+                text-white/70
                 leading-relaxed
               "
             >
@@ -268,7 +270,7 @@ export default function DetailedProjects() {
                   py-2
                   sm:py-2.5
                   rounded-xl
-                  text-[10px]
+                  text-[11px]
                   sm:text-xs
                   font-medium
                   transition-all
@@ -287,6 +289,8 @@ export default function DetailedProjects() {
           </div>
         </div>
 
+        {filter !== "Software" && <ProjectStage />}
+
         {/* Count */}
 
         <div
@@ -295,12 +299,12 @@ export default function DetailedProjects() {
             items-center
             justify-between
             mb-6
-            text-[8px]
-            sm:text-[9px]
+            text-[11px]
+            sm:text-[12px]
             font-mono
             uppercase
-            tracking-[0.2em]
-            text-white/20
+            tracking-[0.12em]
+            text-white/60
           "
         >
           <span>
@@ -362,15 +366,18 @@ export default function DetailedProjects() {
                 return (
                   <motion.article
                     key={key}
+                    style={{ transformPerspective: 1100, transitionProperty: 'color, border-color, box-shadow' }}
                     layout
                     initial={{
                       opacity: 0,
                       scale: 0.94,
+                      rotateY: index % 2 ? 16 : -16,
                       y: 20,
                     }}
                     animate={{
                       opacity: 1,
                       scale: 1,
+                      rotateY: 0,
                       y: 0,
                     }}
                     exit={{
@@ -404,6 +411,7 @@ export default function DetailedProjects() {
                     `}
                   >
 
+                    <DepthLight strength={4} />
                     {/* Top */}
 
                     <div
@@ -444,8 +452,8 @@ export default function DetailedProjects() {
                       >
                         <span
                           className={`
-                            text-[8px]
-                            sm:text-[9px]
+                            text-[11px]
+                            sm:text-[12px]
                             font-mono
                             uppercase
                             tracking-wider
@@ -489,11 +497,11 @@ export default function DetailedProjects() {
 
                     <p
                       className="
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         uppercase
-                        tracking-[0.2em]
-                        text-white/20
+                        tracking-[0.12em]
+                        text-white/60
                         font-mono
                         mb-5
                       "
@@ -538,8 +546,8 @@ export default function DetailedProjects() {
                               border
                               border-white/[0.06]
                               rounded-lg
-                              text-[8px]
-                              sm:text-[9px]
+                              text-[11px]
+                              sm:text-[12px]
                               font-mono
                               uppercase
                               tracking-wider
@@ -632,12 +640,12 @@ export default function DetailedProjects() {
                             border-white/5
                             pt-5
                             mt-auto
-                            text-[8px]
-                            sm:text-[9px]
+                            text-[11px]
+                            sm:text-[12px]
                             font-mono
                             uppercase
                             tracking-[0.15em]
-                            text-white/20
+                            text-white/60
                           "
                         >
                           <CircuitBoard
@@ -688,7 +696,7 @@ export default function DetailedProjects() {
               items-center
               justify-center
               py-20
-              text-gray-500
+              text-gray-400
             "
           >
             <Search

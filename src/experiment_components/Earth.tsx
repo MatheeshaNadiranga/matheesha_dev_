@@ -629,7 +629,7 @@ function LocationMarker({
 
                         <p className="
                             mt-1
-                            text-[9px]
+                            text-[11px]
                             text-cyan-400
                         ">
                             {location.city}
@@ -984,12 +984,12 @@ export default function Earth() {
                     <p className="
                         mb-4
                         font-mono
-                        text-[9px]
+                        text-[11px]
                         uppercase
-                        tracking-[0.3em]
+                        tracking-[0.12em]
                         text-cyan-400
-                        sm:text-[10px]
-                        sm:tracking-[0.4em]
+                        sm:text-[12px]
+                        sm:tracking-[0.12em]
                     ">
                         Global Connectivity
                     </p>
@@ -1024,7 +1024,7 @@ export default function Earth() {
                         max-w-2xl
                         text-xs
                         leading-relaxed
-                        text-white/40
+                        text-white/70
                         sm:text-sm
                         md:text-base
                     ">
@@ -1143,10 +1143,10 @@ export default function Earth() {
                             bg-black/40
                             px-3 py-1.5
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             uppercase
                             tracking-wider
-                            text-white/35
+                            text-white/70
                             backdrop-blur-md
                         ">
                             <Orbit size={12} className="text-cyan-400" />
@@ -1204,9 +1204,9 @@ export default function Earth() {
                                 <p className="
                                     mb-1
                                     font-mono
-                                    text-[8px]
+                                    text-[11px]
                                     uppercase
-                                    tracking-[0.2em]
+                                    tracking-[0.12em]
                                     text-cyan-400/65
                                 ">
                                     Global Network
@@ -1258,9 +1258,9 @@ export default function Earth() {
 
                                 <span className="
                                     font-mono
-                                    text-[8px]
+                                    text-[11px]
                                     uppercase
-                                    tracking-[0.2em]
+                                    tracking-[0.12em]
                                     text-cyan-400/60
                                 ">
                                     Home Base
@@ -1270,7 +1270,7 @@ export default function Earth() {
                                     flex
                                     items-center
                                     gap-1.5
-                                    text-[8px]
+                                    text-[11px]
                                     font-mono
                                     uppercase
                                     tracking-wider
@@ -1317,8 +1317,8 @@ export default function Earth() {
 
                                     <p className="
                                         mt-0.5
-                                        text-[10px]
-                                        text-white/40
+                                        text-[11px]
+                                        text-white/70
                                     ">
                                         Colombo
                                     </p>
@@ -1341,10 +1341,10 @@ export default function Earth() {
                             <p className="
                                 mb-1
                                 font-mono
-                                text-[8px]
+                                text-[11px]
                                 uppercase
-                                tracking-[0.2em]
-                                text-white/30
+                                tracking-[0.12em]
+                                text-white/60
                             ">
                                 Selected Location
                             </p>
@@ -1376,10 +1376,10 @@ export default function Earth() {
                         <p className="
                             mb-3
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             uppercase
-                            tracking-[0.2em]
-                            text-white/30
+                            tracking-[0.12em]
+                            text-white/60
                         ">
                             Global Reference Points
                         </p>
@@ -1398,6 +1398,7 @@ export default function Earth() {
                                 return (
                                     <button
                                         key={location.name}
+                                        data-destination={location.name}
                                         type="button"
                                         onClick={() =>
                                             setSelectedLocation(location.name)
@@ -1449,13 +1450,13 @@ export default function Earth() {
 
                                         <span className={`
                                             truncate
-                                            text-[9px]
+                                            text-[11px]
                                             font-medium
 
                                             ${
                                                 active
                                                     ? "text-purple-300"
-                                                    : "text-white/55"
+                                                    : "text-white/70"
                                             }
                                         `}>
                                             {location.city}
@@ -1473,9 +1474,9 @@ export default function Earth() {
                             mt-5
                             border-t border-white/[0.06]
                             pt-4
-                            text-[9px]
+                            text-[11px]
                             leading-relaxed
-                            text-white/25
+                            text-white/60
                         ">
                             A visual representation of selected
                             global technology hubs, with Sri Lanka
@@ -1500,14 +1501,14 @@ export default function Earth() {
                     gap-y-2
 
                     font-mono
-                    text-[8px]
+                    text-[11px]
                     uppercase
                     tracking-[0.17em]
-                    text-white/20
+                    text-white/60
 
                     sm:mt-9
                     sm:gap-x-4
-                    sm:text-[9px]
+                    sm:text-[12px]
                 ">
 
                     <span>Global Technology</span>

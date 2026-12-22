@@ -1,4 +1,4 @@
-
+import { useReducedMotion } from "framer-motion";
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
@@ -89,9 +89,16 @@ function Shards() {
 }
 
 export default function Background() {
+    const reducedMotion = useReducedMotion();
     return (
-        <div className="overflow-hidden min-h-[100dvh] fixed inset-0 w-full bg-black -z-10 pointer-events-none">
-            <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
+        <div aria-hidden="true" className="overflow-hidden min-h-[100dvh] fixed inset-0 w-full bg-black -z-10 pointer-events-none">
+            <style>{`
+                main .intro, main.inner-page, main.inner-page > section, .portfolio-section > section {
+                    background: transparent;
+                }
+                main .intro::before { content: none; }
+            `}</style>
+            <Canvas frameloop={reducedMotion ? "demand" : "always"} camera={{ position: [0, 0, 5], fov: 45 }}>
                 <Particles />
                 <Shards />
             </Canvas>

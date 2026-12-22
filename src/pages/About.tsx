@@ -1,6 +1,7 @@
 
 "use client";
 
+import DepthLight from "@/components/DepthLight";
 import { motion } from "framer-motion";
 
 import {
@@ -158,9 +159,9 @@ function CardHeading({
             <div className="min-w-0">
                 <p
                     className={`
-                        mb-0.5 font-mono text-[8px]
-                        uppercase tracking-[0.2em]
-                        opacity-60 sm:text-[9px]
+                        mb-0.5 font-mono text-[11px]
+                        uppercase tracking-[0.12em]
+                        opacity-60 sm:text-[12px]
                         ${color}
                     `}
                 >
@@ -216,14 +217,14 @@ function EducationItem({
             </p>
 
             <p className="
-                mt-1.5 text-[10px]
-                leading-relaxed text-white/35
+                mt-1.5 text-[11px]
+                leading-relaxed text-white/70
             ">
                 {item.institution}
             </p>
 
             <p className="
-                mt-2 font-mono text-[9px]
+                mt-2 font-mono text-[11px]
                 uppercase tracking-wider
                 text-cyan-400/70
             ">
@@ -325,11 +326,11 @@ export default function About() {
 
                     <p className="
                         mb-3 flex items-center gap-2
-                        font-mono text-[9px]
-                        uppercase tracking-[0.3em]
+                        font-mono text-[11px]
+                        uppercase tracking-[0.12em]
                         text-cyan-400
-                        sm:text-[10px]
-                        sm:tracking-[0.4em]
+                        sm:text-[12px]
+                        sm:tracking-[0.12em]
                     ">
                         <span className="
                             h-px w-6 bg-cyan-500 sm:w-8
@@ -365,7 +366,7 @@ export default function About() {
                     <p className="
                         mt-5 max-w-2xl
                         text-xs leading-relaxed
-                        text-white/40
+                        text-white/70
                         sm:text-sm md:text-base
                     ">
                         A multidisciplinary engineering profile
@@ -544,7 +545,8 @@ export default function About() {
                                     return (
                                         <div
                                             key={skill.name}
-                                            className={`
+                                            data-depth="discipline"
+                                            className={`relative overflow-hidden
                                                 min-w-0 rounded-xl
                                                 border p-3
 
@@ -557,6 +559,7 @@ export default function About() {
                                                 ${skill.border}
                                             `}
                                         >
+                                            <DepthLight strength={6} />
 
                                             <Icon
                                                 size={19}
@@ -568,7 +571,7 @@ export default function About() {
                                             />
 
                                             <h4 className="
-                                                text-[10px]
+                                                text-[11px]
                                                 font-bold
                                                 leading-snug
                                                 text-white/85
@@ -577,9 +580,9 @@ export default function About() {
                                             </h4>
 
                                             <p className="
-                                                mt-1 text-[8px]
+                                                mt-1 text-[11px]
                                                 leading-relaxed
-                                                text-white/35
+                                                text-white/70
                                             ">
                                                 {skill.description}
                                             </p>
@@ -728,7 +731,7 @@ export default function About() {
                                             <span className="
                                                 pt-1 text-[11px]
                                                 leading-relaxed
-                                                text-white/45
+                                                text-white/70
 
                                                 transition-colors
                                                 group-hover/item:text-white/80
@@ -815,9 +818,9 @@ export default function About() {
 
                                         <p className="
                                             mb-1 font-mono
-                                            text-[8px]
+                                            text-[11px]
                                             uppercase
-                                            tracking-[0.2em]
+                                            tracking-[0.12em]
                                             text-cyan-400/60
                                         ">
                                             Current Focus
@@ -843,7 +846,7 @@ export default function About() {
 
                                     px-3 py-1.5
 
-                                    font-mono text-[8px]
+                                    font-mono text-[11px]
                                     uppercase tracking-wider
                                     text-emerald-400
 
@@ -857,7 +860,7 @@ export default function About() {
                             <p className="
                                 mt-5 max-w-2xl
                                 text-xs leading-relaxed
-                                text-white/40
+                                text-white/70
 
                                 sm:text-sm
                             ">
@@ -887,9 +890,9 @@ export default function About() {
                                             bg-white/[0.025]
                                             px-2.5 py-1.5
 
-                                            font-mono text-[8px]
+                                            font-mono text-[11px]
                                             uppercase tracking-wider
-                                            text-white/40
+                                            text-white/70
                                         "
                                     >
                                         {tag}

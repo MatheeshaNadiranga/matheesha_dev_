@@ -1,4 +1,5 @@
 
+import DepthLight from "./DepthLight";
 import { motion } from "framer-motion";
 import {
   Globe,
@@ -212,11 +213,11 @@ export default function RemoteReady() {
                   className="
                     text-emerald-400
                     font-mono
-                    text-[9px]
-                    sm:text-[10px]
+                    text-[11px]
+                    sm:text-[12px]
                     uppercase
-                    tracking-[0.2em]
-                    sm:tracking-[0.3em]
+                    tracking-[0.12em]
+                    sm:tracking-[0.12em]
                   "
                 >
                   Available for Remote Engineering
@@ -238,7 +239,7 @@ export default function RemoteReady() {
               >
                 Remote Engineering{" "}
 
-                <span className="text-white/35 italic">
+                <span className="text-white/70 italic">
                   Ready.
                 </span>
               </h2>
@@ -274,7 +275,7 @@ export default function RemoteReady() {
                   mt-5
                   text-xs
                   sm:text-sm
-                  text-stone-500
+                  text-stone-400
                   font-mono
                 "
               >
@@ -311,12 +312,12 @@ export default function RemoteReady() {
                       bg-white/[0.03]
                       border
                       border-white/[0.07]
-                      text-[8px]
-                      sm:text-[9px]
+                      text-[11px]
+                      sm:text-[12px]
                       font-mono
                       uppercase
                       tracking-wider
-                      text-white/35
+                      text-white/70
                     "
                   >
                     <span className="text-emerald-400/70">
@@ -353,12 +354,15 @@ export default function RemoteReady() {
                 {stats.map((stat, index) => (
                   <motion.div
                     key={stat.label}
+                    data-depth="metric"
                     initial={{
                       opacity: 0,
+                        rotateX: 18,
                       y: 15,
                     }}
                     whileInView={{
                       opacity: 1,
+                        rotateX: 0,
                       y: 0,
                     }}
                     viewport={{
@@ -368,7 +372,7 @@ export default function RemoteReady() {
                     transition={{
                       delay: 0.1 + index * 0.06,
                     }}
-                    className="
+                    className="relative overflow-hidden
                       min-w-0
                       p-4
                       sm:p-5
@@ -378,11 +382,12 @@ export default function RemoteReady() {
                       rounded-2xl
                       hover:bg-white/[0.06]
                       hover:border-emerald-400/20
-                      transition-all
+                      transition-colors
                       duration-300
                       group
                     "
                   >
+                    <DepthLight strength={6} />
 
                     <div
                       className="
@@ -398,12 +403,12 @@ export default function RemoteReady() {
 
                     <p
                       className="
-                        text-[8px]
-                        sm:text-[9px]
+                        text-[11px]
+                        sm:text-[12px]
                         uppercase
                         tracking-[0.15em]
                         sm:tracking-widest
-                        text-stone-500
+                        text-stone-400
                         mb-1
                       "
                     >
@@ -458,12 +463,12 @@ export default function RemoteReady() {
                 flex
                 items-center
                 gap-2
-                text-[9px]
+                text-[11px]
                 sm:text-xs
                 font-bold
                 tracking-[0.15em]
                 sm:tracking-widest
-                text-white/50
+                text-white/70
                 shrink-0
               "
             >
@@ -495,12 +500,12 @@ export default function RemoteReady() {
                 flex
                 items-center
                 gap-2
-                text-[9px]
+                text-[11px]
                 sm:text-xs
                 font-bold
                 tracking-[0.15em]
                 sm:tracking-widest
-                text-white/50
+                text-white/70
                 shrink-0
               "
             >
@@ -529,11 +534,11 @@ export default function RemoteReady() {
 
             <p
               className="
-                text-[9px]
-                sm:text-[10px]
+                text-[11px]
+                sm:text-[12px]
                 font-mono
                 italic
-                text-white/25
+                text-white/60
                 leading-relaxed
               "
             >

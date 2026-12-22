@@ -1,6 +1,7 @@
 
 "use client";
 
+import DepthLight from "./DepthLight";
 import {
     motion,
     useScroll,
@@ -454,7 +455,7 @@ function CircuitCore() {
                         px-2.5 py-1
 
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         font-bold
                         tracking-widest
                         text-cyan-300
@@ -1072,7 +1073,7 @@ function CircuitCore() {
                     <div className="
                         whitespace-nowrap
                         font-mono
-                        text-[7px]
+                        text-[11px]
                         font-bold
                         tracking-widest
                         text-emerald-300/80
@@ -1098,7 +1099,7 @@ function CircuitCore() {
                         px-3 py-1.5
 
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         tracking-wider
                         text-cyan-400
 
@@ -1325,15 +1326,15 @@ export default function AboutSection() {
                                 mb-5
 
                                 font-mono
-                                text-[9px]
+                                text-[11px]
                                 uppercase
-                                tracking-[0.2em]
+                                tracking-[0.12em]
                                 leading-relaxed
 
                                 text-cyan-400
 
-                                sm:text-[10px]
-                                sm:tracking-[0.3em]
+                                sm:text-[12px]
+                                sm:tracking-[0.12em]
                             "
                         >
                             Electronics + Embedded + Software Engineering
@@ -1419,7 +1420,7 @@ export default function AboutSection() {
                                 font-light
                                 leading-[1.85]
 
-                                text-white/50
+                                text-white/70
 
                                 sm:text-[15px]
                             "
@@ -1508,12 +1509,15 @@ export default function AboutSection() {
 
                                 <motion.div
                                     key={stat.label}
+                                    data-depth="metric"
                                     initial={{
                                         opacity: 0,
+                                        rotateX: 18,
                                         y: 18,
                                     }}
                                     whileInView={{
                                         opacity: 1,
+                                        rotateX: 0,
                                         y: 0,
                                     }}
                                     viewport={{
@@ -1523,7 +1527,7 @@ export default function AboutSection() {
                                     transition={{
                                         delay: 0.2 + index * 0.07,
                                     }}
-                                    className="
+                                    className="relative overflow-hidden
                                         min-w-0
 
                                         rounded-2xl
@@ -1533,7 +1537,7 @@ export default function AboutSection() {
 
                                         p-4
 
-                                        transition-all
+                                        transition-colors
                                         duration-300
 
                                         hover:border-cyan-400/25
@@ -1542,6 +1546,7 @@ export default function AboutSection() {
                                         sm:p-5
                                     "
                                 >
+                                    <DepthLight strength={4} />
 
                                     <div className="
                                         mb-1
@@ -1563,15 +1568,15 @@ export default function AboutSection() {
 
                                     <div className="
                                         font-mono
-                                        text-[8px]
+                                        text-[11px]
                                         uppercase
                                         tracking-[0.16em]
                                         leading-relaxed
 
-                                        text-white/35
+                                        text-white/70
 
-                                        sm:text-[9px]
-                                        sm:tracking-[0.2em]
+                                        sm:text-[12px]
+                                        sm:tracking-[0.12em]
                                     ">
                                         {stat.label}
                                     </div>
@@ -1636,7 +1641,7 @@ export default function AboutSection() {
                                         py-1.5
 
                                         font-mono
-                                        text-[8px]
+                                        text-[11px]
                                         uppercase
                                         tracking-wider
 
@@ -1646,7 +1651,7 @@ export default function AboutSection() {
                                         cursor-default
 
                                         sm:px-3.5
-                                        sm:text-[9px]
+                                        sm:text-[12px]
 
                                         ${
                                             FEATURED.has(item)
@@ -1659,7 +1664,7 @@ export default function AboutSection() {
                                                 : `
                                                     border-white/[0.08]
                                                     bg-white/[0.035]
-                                                    text-white/40
+                                                    text-white/70
                                                     hover:border-cyan-500/30
                                                     hover:text-cyan-400/80
                                                 `
@@ -1807,7 +1812,7 @@ export default function AboutSection() {
                             py-1.5
 
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             uppercase
                             tracking-[0.18em]
 
@@ -1817,7 +1822,7 @@ export default function AboutSection() {
 
                             sm:bottom-5
                             sm:px-4
-                            sm:text-[9px]
+                            sm:text-[12px]
                         ">
                             Embedded Controller // PCB Assembly
                         </div>

@@ -1,20 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { MotionConfig } from 'framer-motion'
+import Navigation from './navigation/Navigation'
+import '@fontsource-variable/manrope/index.css'
+import '@fontsource-variable/space-grotesk/index.css'
+import '@fontsource/ibm-plex-mono/latin-500.css'
 import './index.css'
-import Navigation from './navigation/Navigation.tsx';
-import { BrowserRouter } from "react-router-dom";
-import CustomCursor from './components/CustomCursor.tsx';
-import Background from './components/Background.tsx';
 
 createRoot(document.getElementById('root')!).render(
-  
-  <BrowserRouter>
-    <StrictMode>
-      <Navigation />
-      <CustomCursor />
-      <Background />
-    </StrictMode>
-  </BrowserRouter>
+  <StrictMode>
+    <BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <Navigation />
+      </MotionConfig>
+    </BrowserRouter>
+  </StrictMode>,
 )
-
-

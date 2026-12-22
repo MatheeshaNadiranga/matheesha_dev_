@@ -1,7 +1,10 @@
 
 "use client";
 
-import { motion } from "framer-motion";
+import DepthLight from "@/components/DepthLight";
+import CareerPath from "@/components/CareerPath";
+import { motion, useScroll } from "framer-motion";
+import { useRef } from "react";
 
 import {
     Briefcase,
@@ -232,11 +235,11 @@ function StatusBadge({
                 py-1.5
 
                 font-mono
-                text-[8px]
+                text-[11px]
                 uppercase
                 tracking-wider
 
-                sm:text-[9px]
+                sm:text-[12px]
 
                 ${
                     completed
@@ -340,6 +343,12 @@ function TimelineCard({
             ============================================== */}
 
             <motion.div
+                data-depth="experience"
+                style={{ transformPerspective: 1350 }}
+                initial={{ rotateX: 9, rotateY: -6 }}
+                whileInView={{ rotateX: 0, rotateY: 0 }}
+                viewport={{ once: true, amount: .15 }}
+                transition={{ duration: .6 }}
                 whileHover={{
                     y: -4,
                 }}
@@ -372,6 +381,7 @@ function TimelineCard({
                 `}
             >
 
+                <DepthLight strength={2.5} />
                 {/* TOP ACCENT */}
 
                 <div
@@ -452,18 +462,18 @@ function TimelineCard({
                                 <p className="
                                     mb-1
                                     font-mono
-                                    text-[8px]
+                                    text-[11px]
                                     uppercase
-                                    tracking-[0.2em]
-                                    text-white/30
+                                    tracking-[0.12em]
+                                    text-white/60
 
-                                    sm:text-[9px]
+                                    sm:text-[12px]
                                 ">
                                     {item.category}
                                 </p>
 
                                 <p className={`
-                                    text-[10px]
+                                    text-[11px]
                                     font-medium
                                     ${colors.text}
                                     sm:text-xs
@@ -519,10 +529,10 @@ function TimelineCard({
                             py-1.5
 
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             text-gray-400
 
-                            sm:text-[9px]
+                            sm:text-[12px]
                         ">
                             <Calendar size={12} />
 
@@ -584,7 +594,7 @@ function TimelineCard({
                                 py-1
 
                                 font-mono
-                                text-[8px]
+                                text-[11px]
                                 uppercase
                                 tracking-wider
 
@@ -593,7 +603,7 @@ function TimelineCard({
                                 ${colors.text}
 
                                 sm:px-3
-                                sm:text-[9px]
+                                sm:text-[12px]
                             `}
                         >
                             {tag}
@@ -612,6 +622,12 @@ function TimelineCard({
 ============================================================ */
 
 export default function Experience() {
+    const timeline = useRef<HTMLDivElement>(null);
+    const { scrollYProgress } = useScroll({
+        target: timeline,
+        offset: ["start 20%", "end 85%"],
+    });
+
     return (
         <section
             id="experience"
@@ -619,7 +635,7 @@ export default function Experience() {
                 relative
                 isolate
                 w-full
-                overflow-hidden
+                overflow-x-clip
 
                 bg-transparent
 
@@ -689,7 +705,7 @@ export default function Experience() {
                 relative
                 mx-auto
                 w-full
-                max-w-5xl
+                max-w-7xl
             ">
 
                 {/* ============================================
@@ -725,14 +741,14 @@ export default function Experience() {
                         mb-4
 
                         font-mono
-                        text-[9px]
+                        text-[11px]
                         uppercase
-                        tracking-[0.3em]
+                        tracking-[0.12em]
 
                         text-cyan-400
 
-                        sm:text-[10px]
-                        sm:tracking-[0.4em]
+                        sm:text-[12px]
+                        sm:tracking-[0.12em]
                     ">
                         Electronics + Embedded + Software
                     </p>
@@ -771,7 +787,7 @@ export default function Experience() {
 
                         text-xs
                         leading-relaxed
-                        text-white/40
+                        text-white/70
 
                         sm:text-sm
                         md:text-base
@@ -842,8 +858,8 @@ export default function Experience() {
 
                             <p className="
                                 mt-0.5
-                                text-[9px]
-                                text-white/35
+                                text-[11px]
+                                text-white/70
                             ">
                                 Completed Internship
                             </p>
@@ -878,8 +894,8 @@ export default function Experience() {
 
                             <p className="
                                 mt-0.5
-                                text-[9px]
-                                text-white/35
+                                text-[11px]
+                                text-white/70
                             ">
                                 Pearson BTEC HND
                             </p>
@@ -914,8 +930,8 @@ export default function Experience() {
 
                             <p className="
                                 mt-0.5
-                                text-[9px]
-                                text-white/35
+                                text-[11px]
+                                text-white/70
                             ">
                                 Higher Diploma
                             </p>
@@ -928,7 +944,9 @@ export default function Experience() {
                     TIMELINE
                 ============================================ */}
 
-                <div className="
+                <div className="career-layout">
+                <CareerPath progress={scrollYProgress} />
+                <div ref={timeline} className="
                     relative
                     ml-2
 
@@ -952,6 +970,7 @@ export default function Experience() {
                         />
                     ))}
 
+                </div>
                 </div>
 
                 {/* ============================================
@@ -1033,12 +1052,12 @@ export default function Experience() {
                         <p className="
                             mb-1
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             uppercase
-                            tracking-[0.2em]
+                            tracking-[0.12em]
                             text-cyan-400/70
 
-                            sm:text-[9px]
+                            sm:text-[12px]
                         ">
                             Current Direction
                         </p>
@@ -1059,7 +1078,7 @@ export default function Experience() {
 
                             text-xs
                             leading-relaxed
-                            text-white/40
+                            text-white/70
 
                             sm:text-sm
                         ">
@@ -1091,7 +1110,7 @@ export default function Experience() {
                         py-2
 
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         font-bold
                         uppercase
                         tracking-widest

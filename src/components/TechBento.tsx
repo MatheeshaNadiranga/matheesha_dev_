@@ -2,6 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import DepthLight from "./DepthLight";
 
 import {
     CircuitBoard,
@@ -155,13 +156,19 @@ function SkillCard({
 
     return (
         <motion.div
+            data-depth="skill"
+            style={{ transformPerspective: 1050 }}
             initial={{
                 opacity: 0,
                 y: 25,
+                rotateY: (index - 1) * 24,
+                rotateX: 10,
             }}
             whileInView={{
                 opacity: 1,
                 y: 0,
+                rotateY: 0,
+                rotateX: 0,
             }}
             viewport={{
                 once: true,
@@ -208,6 +215,7 @@ function SkillCard({
             `}
         >
 
+            <DepthLight />
             {/* ==============================================
                 BACKGROUND GLOW
             ============================================== */}
@@ -256,8 +264,9 @@ function SkillCard({
                 <div
                     className={`
                         flex
-                        h-12
-                        w-12
+                        skill-stack
+                        h-14
+                        w-14
                         shrink-0
                         items-center
                         justify-center
@@ -278,8 +287,11 @@ function SkillCard({
                         ${category.color}
                     `}
                 >
+                    <span aria-hidden="true" />
+                    <span aria-hidden="true" />
+                    <span aria-hidden="true" />
                     <Icon
-                        size={24}
+                        size={26}
                         strokeWidth={1.7}
                         aria-hidden="true"
                     />
@@ -291,9 +303,9 @@ function SkillCard({
                     className="
                         pt-1
                         font-mono
-                        text-[10px]
-                        tracking-[0.2em]
-                        text-white/20
+                        text-[11px]
+                        tracking-[0.12em]
+                        text-white/60
                     "
                 >
                     {String(index + 1).padStart(2, "0")}
@@ -331,7 +343,7 @@ function SkillCard({
                     max-w-md
                     text-xs
                     leading-relaxed
-                    text-white/35
+                    text-white/70
 
                     sm:text-sm
                 "
@@ -369,11 +381,11 @@ function SkillCard({
                             py-1.5
 
                             font-mono
-                            text-[8px]
+                            text-[11px]
                             uppercase
                             tracking-wide
 
-                            text-white/40
+                            text-white/70
 
                             transition-all
                             duration-200
@@ -381,7 +393,7 @@ function SkillCard({
                             group-hover:text-white/65
 
                             sm:px-3
-                            sm:text-[9px]
+                            sm:text-[12px]
 
                             ${category.color}
                         `}
@@ -560,15 +572,15 @@ export default function TechBento() {
                             mb-4
 
                             font-mono
-                            text-[9px]
+                            text-[11px]
                             font-medium
                             uppercase
-                            tracking-[0.3em]
+                            tracking-[0.12em]
 
                             text-cyan-400
 
-                            sm:text-[10px]
-                            sm:tracking-[0.45em]
+                            sm:text-[12px]
+                            sm:tracking-[0.12em]
                         "
                     >
                         Electronics + Embedded + Software
@@ -619,7 +631,7 @@ export default function TechBento() {
                             text-xs
                             leading-relaxed
 
-                            text-white/35
+                            text-white/70
 
                             sm:text-sm
                             md:text-base
@@ -689,16 +701,16 @@ export default function TechBento() {
                         gap-y-2
 
                         font-mono
-                        text-[8px]
+                        text-[11px]
                         uppercase
                         tracking-[0.16em]
 
-                        text-white/20
+                        text-white/60
 
                         sm:mt-8
                         sm:gap-x-4
-                        sm:text-[9px]
-                        sm:tracking-[0.2em]
+                        sm:text-[12px]
+                        sm:tracking-[0.12em]
                     "
                 >
                     <span>Electronics</span>
@@ -718,6 +730,34 @@ export default function TechBento() {
 
             </div>
 
+            <style>{`
+                .skill-stack {
+                    position: relative;
+                    margin: 10px 0 14px 6px;
+                    transform-style: preserve-3d;
+                    animation: engineering-stack 6s ease-in-out infinite alternate;
+                }
+                [data-depth=skill]:nth-child(2) .skill-stack { animation-delay: -2s; }
+                [data-depth=skill]:nth-child(3) .skill-stack { animation-delay: -4s; }
+                .skill-stack span {
+                    position: absolute; inset: 0;
+                    border: 1px solid currentColor;
+                    background: color-mix(in srgb, currentColor 10%, #060e1a);
+                    box-shadow: 0 0 14px color-mix(in srgb, currentColor 22%, transparent);
+                    border-radius: 13px;
+                    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+                }
+                .skill-stack span:nth-child(1) { transform: translateZ(-14px); opacity: .48; }
+                .skill-stack span:nth-child(2) { transform: translateZ(-7px); opacity: .75; }
+                .skill-stack svg { transform: translateZ(3px); transition: transform .5s; }
+                [data-depth=skill]:hover .skill-stack span:nth-child(1) { transform: translateZ(-32px); }
+                [data-depth=skill]:hover .skill-stack span:nth-child(2) { transform: translateZ(-16px); }
+                [data-depth=skill]:hover .skill-stack svg { transform: translateZ(10px); }
+                @keyframes engineering-stack {
+                    from { transform: perspective(420px) rotateX(27deg) rotateZ(-12deg); }
+                    to { transform: perspective(420px) rotateX(47deg) rotateZ(26deg); }
+                }
+            `}</style>
         </section>
     );
 }
